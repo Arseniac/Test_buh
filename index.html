@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна Смирнова — бухгалтер для ИП, ООО и самозанятых</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&family=PT+Mono&display=swap');
+
+  :root{
+    --paper:#F6F5F1;
+    --paper-line:#E8E4D9;
+    --ink:#16233D;
+    --ink-soft:#3B4A66;
+    --ink-faint:#8792A3;
+    --seal:#9A2B2B;
+    --seal-soft:#B85A5A;
+    --line:#C9C2B4;
+    --gold:#8E6F2E;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'PT Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size:100% 2.6em;
+    background-position:0 7.2em;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--seal); color:var(--paper);}
+
+  :focus-visible{
+    outline:2px solid var(--seal);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ===== TOP BAR — requisites style ===== */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .topbar .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:18px;
+    padding-bottom:18px;
+    font-family:'PT Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+  }
+  .topbar .mark{
+    font-family:'PT Serif', serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink);
+    letter-spacing:.02em;
+  }
+  .topbar .links a{
+    text-decoration:none;
+    margin-left:18px;
+    border-bottom:1px solid transparent;
+  }
+  .topbar .links a:hover{border-bottom-color:var(--seal); color:var(--seal);}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:76px 0 64px;
+    position:relative;
+  }
+  .hero .grid{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:40px;
+  }
+  .eyebrow{
+    font-family:'PT Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 18px;
+  }
+  h1{
+    font-family:'PT Serif', serif;
+    font-weight:700;
+    font-size:clamp(34px, 5vw, 52px);
+    line-height:1.12;
+    margin:0 0 20px;
+    color:var(--ink);
+  }
+  .hero p.lede{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0 0 34px;
+  }
+  .cta-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    font-family:'PT Sans', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    text-decoration:none;
+    border-radius:var(--radius);
+    border:1px solid var(--ink);
+    transition:background .15s ease, color .15s ease, transform .1s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{background:var(--seal); border-color:var(--seal); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-1px);}
+
+  /* ===== SEAL / STAMP — signature element ===== */
+  .seal-wrap{
+    flex:0 0 auto;
+    margin-top:6px;
+  }
+  .seal{
+    width:150px;
+    height:150px;
+    transform:rotate(-9deg);
+    filter:url(#inkTexture);
+    opacity:.92;
+  }
+  .seal-ring-text{
+    font-family:'PT Mono', monospace;
+    font-size:8.6px;
+    letter-spacing:.25em;
+    fill:var(--seal);
+  }
+  .seal-core{
+    fill:none;
+    stroke:var(--seal);
+  }
+  .seal-initials{
+    font-family:'PT Serif', serif;
+    font-weight:700;
+    font-size:30px;
+    fill:var(--seal);
+  }
+
+  /* ===== SECTION SCAFFOLDING ===== */
+  section{
+    padding:56px 0;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:34px;
+    gap:20px;
+  }
+  .section-head h2{
+    font-family:'PT Serif', serif;
+    font-size:26px;
+    margin:0;
+    color:var(--ink);
+  }
+  .section-head .tag{
+    font-family:'PT Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    letter-spacing:.08em;
+    white-space:nowrap;
+  }
+
+  /* ===== SERVICES — ledger rows ===== */
+  .ledger{
+    border-top:1px solid var(--ink);
+  }
+  .ledger-row{
+    display:grid;
+    grid-template-columns:96px 1fr 34px;
+    align-items:center;
+    gap:20px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:inherit;
+  }
+  .ledger-row .code{
+    font-family:'PT Mono', monospace;
+    font-size:13px;
+    color:var(--gold);
+    letter-spacing:.04em;
+  }
+  .ledger-row .title{
+    font-family:'PT Serif', serif;
+    font-size:19px;
+    font-weight:700;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .ledger-row .desc{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .ledger-row .arrow{
+    font-size:20px;
+    color:var(--ink-faint);
+    transition:transform .15s ease, color .15s ease;
+    text-align:right;
+  }
+  .ledger-row:hover .arrow{transform:translateX(4px); color:var(--seal);}
+  .ledger-row:hover .title{color:var(--seal);}
+
+  /* ===== WHY ME — certificate style ===== */
+  .cert-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px 40px;
+  }
+  .cert-list li{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .cert-list .check{
+    flex:0 0 auto;
+    width:22px;
+    height:22px;
+    border:1.5px solid var(--seal);
+    border-radius:50%;
+    color:var(--seal);
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:2px;
+    font-family:'PT Mono', monospace;
+  }
+  .cert-list .txt strong{
+    display:block;
+    font-family:'PT Serif', serif;
+    font-size:16.5px;
+    margin-bottom:2px;
+  }
+  .cert-list .txt span{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+
+  /* ===== PROCESS — real numbered sequence ===== */
+  .process{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    counter-reset:step;
+  }
+  .step{
+    padding:0 18px 0 0;
+    border-left:1px solid var(--line);
+    padding-left:18px;
+  }
+  .step:first-child{border-left:none; padding-left:0;}
+  .step .num{
+    font-family:'PT Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+  .step h3{
+    font-family:'PT Serif', serif;
+    font-size:16.5px;
+    margin:0 0 8px;
+  }
+  .step p{
+    font-size:13.8px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* ===== FOOTER — requisites block ===== */
+  footer{
+    border-top:1px solid var(--ink);
+    padding:48px 0 40px;
+  }
+  .req-title{
+    font-family:'PT Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 22px;
+  }
+  .req-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+    font-family:'PT Mono', monospace;
+    font-size:14px;
+  }
+  .req-grid .label{
+    color:var(--ink-faint);
+    font-size:11.5px;
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  .req-grid a{
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .req-grid a:hover{color:var(--seal); border-bottom-color:var(--seal);}
+  .foot-note{
+    margin-top:36px;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    border-top:1px solid var(--paper-line);
+    padding-top:18px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:760px){
+    .hero .grid{flex-direction:column-reverse;}
+    .seal-wrap{align-self:flex-end;}
+    .seal{width:104px; height:104px;}
+    .cert-list{grid-template-columns:1fr;}
+    .process{grid-template-columns:1fr 1fr; row-gap:26px;}
+    .step{border-left:none; padding-left:0;}
+    .step:nth-child(odd){border-right:1px solid var(--line); padding-right:18px;}
+    .req-grid{grid-template-columns:1fr; gap:18px;}
+    .ledger-row{grid-template-columns:70px 1fr 20px;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="inkTexture" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+  </filter>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="mark">А. СМИРНОВА</span>
+    <span class="links">
+      <a href="#contacts">Реквизиты</a>
+      <a href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Бухгалтерское сопровождение · Россия</p>
+      <h1>Порядок в цифрах —<br>спокойствие в делах.</h1>
+      <p class="lede">Веду бухгалтерию ИП, ООО на УСН и самозанятых: отчётность в срок, налоги без переплат, все документы — под печатью и по форме.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="tel:+79990000000">+7 (999) 000-00-00</a>
+      </div>
+    </div>
+
+    <div class="seal-wrap" aria-hidden="true">
+      <svg class="seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle class="seal-core" cx="100" cy="100" r="92" stroke-width="2.5"/>
+        <circle class="seal-core" cx="100" cy="100" r="78" stroke-width="1.2"/>
+        <path id="ringTop" d="M 30 100 A 70 70 0 0 1 170 100" fill="none"/>
+        <path id="ringBottom" d="M 170 100 A 70 70 0 0 1 30 100" fill="none"/>
+        <text class="seal-ring-text">
+          <textPath href="#ringTop" startOffset="50%" text-anchor="middle">БУХГАЛТЕРСКИЕ УСЛУГИ</textPath>
+        </text>
+        <text class="seal-ring-text">
+          <textPath href="#ringBottom" startOffset="50%" text-anchor="middle">САМОЗАНЯТАЯ · РОССИЯ</textPath>
+        </text>
+        <text class="seal-initials" x="100" y="112" text-anchor="middle">А.С.</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Услуги</h2>
+      <span class="tag">РЕЕСТР 01–04</span>
+    </div>
+    <div class="ledger">
+      <a class="ledger-row" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="code">УСН · 01</span>
+        <span>
+          <p class="title">Ведение ИП и ООО на УСН</p>
+          <p class="desc">Первичка, книга учёта, авансовые платежи, годовая декларация.</p>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="ledger-row" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="code">НПД · 02</span>
+        <span>
+          <p class="title">Бухгалтерия для самозанятых</p>
+          <p class="desc">Учёт доходов, чеки в приложении «Мой налог», контроль лимитов.</p>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="ledger-row" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="code">ОТЧ · 03</span>
+        <span>
+          <p class="title">Сдача отчётности и налоги</p>
+          <p class="desc">Расчёт и подача в срок: ФНС, СФР, статистика — без просрочек и пеней.</p>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="ledger-row" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="code">КОН · 04</span>
+        <span>
+          <p class="title">Консультации и аудит</p>
+          <p class="desc">Разбор текущего учёта, выбор системы налогообложения, аудит перед проверкой.</p>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Почему со мной надёжно</h2>
+      <span class="tag">СПРАВКА</span>
+    </div>
+    <ul class="cert-list">
+      <li>
+        <span class="check">✓</span>
+        <span class="txt"><strong>Работаю официально</strong><span>Самозанятая, чек по каждому платежу, договор на услуги.</span></span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt"><strong>Отвечаю за сроки</strong><span>Дедлайны по отчётности фиксируются заранее, без «забыли».</span></span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt"><strong>Считаю дважды</strong><span>Каждый расчёт налога проверяется перед подачей.</span></span>
+      </li>
+      <li>
+        <span class="check">✓</span>
+        <span class="txt"><strong>Объясняю простыми словами</strong><span>Без бухгалтерского жаргона — только то, что нужно знать вам.</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Как начинаем работать</h2>
+      <span class="tag">4 ШАГА</span>
+    </div>
+    <div class="process">
+      <div class="step">
+        <p class="num">01</p>
+        <h3>Заявка</h3>
+        <p>Пишете в Telegram или звоните, коротко описываете ситуацию.</p>
+      </div>
+      <div class="step">
+        <p class="num">02</p>
+        <h3>Разбор</h3>
+        <p>Смотрю текущий учёт и режим налогообложения, называю стоимость.</p>
+      </div>
+      <div class="step">
+        <p class="num">03</p>
+        <h3>Договор</h3>
+        <p>Заключаем договор, вы передаёте документы и доступы.</p>
+      </div>
+      <div class="step">
+        <p class="num">04</p>
+        <h3>Ведение</h3>
+        <p>Веду учёт на постоянной основе, отчитываюсь ежемесячно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <p class="req-title">Реквизиты и контакты</p>
+    <div class="req-grid">
+      <div>
+        <p class="label">ФИО</p>
+        <p>Смирнова Анна Викторовна</p>
+      </div>
+      <div>
+        <p class="label">Статус</p>
+        <p>Самозанятая (НПД)</p>
+      </div>
+      <div>
+        <p class="label">ИНН</p>
+        <p>000000000000</p>
+      </div>
+      <div>
+        <p class="label">Телефон</p>
+        <p><a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+      </div>
+      <div>
+        <p class="label">Telegram</p>
+        <p><a href="https://t.me/your_username" target="_blank" rel="noopener">@your_username</a></p>
+      </div>
+      <div>
+        <p class="label">Почта</p>
+        <p><a href="mailto:mail@example.com">mail@example.com</a></p>
+      </div>
+    </div>
+    <p class="foot-note">Работаю удалённо по всей России · Пн–Пт, 10:00–19:00 (МСК)</p>
+  </div>
+</footer>
+
+</body>
+</html>
